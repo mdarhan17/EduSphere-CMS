@@ -1,0 +1,10 @@
+# Uploaded files are data, never code
+Options -Indexes -ExecCGI
+<FilesMatch "\.(php|phtml|php[0-9]|phar|pl|py|cgi|sh|asp|aspx|jsp|shtml|htaccess|htpasswd)$">
+    Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+RemoveHandler .php .phtml .php5 .php7 .php8 .phar
+RemoveType .php .phtml .php5 .php7 .php8 .phar

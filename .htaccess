@@ -1,0 +1,27 @@
+# EduSphere CMS — Apache configuration (XAMPP)
+Options -Indexes
+DirectoryIndex index.php
+
+# Block access to project / data files
+<FilesMatch "\.(sql|md|log|ini|sh|py|lock|json|bak|dist)$">
+    Require all denied
+</FilesMatch>
+
+# Security headers are sent by PHP (includes/bootstrap.php)
+
+
+# Cache static assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+
+# Recommended PHP limits for course uploads (works with mod_php; otherwise edit php.ini)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 64M
+    php_value post_max_size 70M
+    php_value max_execution_time 120
+</IfModule>

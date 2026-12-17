@@ -1,0 +1,2 @@
+# Protected: served only through download.php / stream.php after an access check
+Require all denied
